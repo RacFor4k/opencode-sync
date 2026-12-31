@@ -1,0 +1,87 @@
+{
+  "name": "opencode-sync",
+  "version": "0.1.0",
+  "description": "Sync your OpenCode config, skills, AGENTS.md and MCP servers across devices via your own GitHub repo.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://racfor4k.github.io/opencode-sync/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RacFor4k/opencode-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RacFor4k/opencode-sync/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-plugins",
+    "opencode-sync",
+    "opencode-v2",
+    "ai-coding-agent",
+    "ai-coding-tools",
+    "mcp",
+    "model-context-protocol",
+    "dotfiles",
+    "config-sync",
+    "cross-device-sync",
+    "secrets-management",
+    "encrypted-vault",
+    "github",
+    "cli",
+    "tui",
+    "typescript"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.tsx",
+    "./rpc": "./src/rpc.ts"
+  },
+  "bin": {
+    "opencode-sync": "./dist/cli.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sync:status": "tsx src/cli.ts status"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.5.0",
+    "@noble/hashes": "^2.5.1",
+    "@opencode/plugin": "latest",
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@opentui/core": "^0.9.19",
+    "@opentui/solid": "latest",
+    "@types/node": "^24.0.0",
+    "solid-js": "^1.9.12",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentui/core": { "optional": true },
+    "@opentui/solid": { "optional": true },
+    "solid-js": { "optional": true }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

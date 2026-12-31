@@ -1,0 +1,55 @@
+name: Install or first-run problem
+description: Install failed, or the first repo/PR could not be created.
+labels: ["install", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most common first-run issues are GitHub auth/permissions and Node version.
+        Include the exact command you ran and its output (with secrets redacted).
+  - type: input
+    id: command
+    attributes:
+      label: Install command or config entry used
+      placeholder: "opencode plugin add opencode-sync"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: OpenCode and Node versions
+      placeholder: "opencode 2.x, node 22.x"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and shell
+      placeholder: "Windows 11 + PowerShell"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / error message
+      description: Paste the relevant output. Never include tokens, passphrases or recovery codes.
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: How is GitHub auth configured?
+      options:
+        - OpenCode GitHub integration
+        - GITHUB_TOKEN / GH_TOKEN
+        - gh auth login
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed tokens, keys, passphrases and recovery codes from this report.
+          required: true

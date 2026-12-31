@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>opencode-sync — your OpenCode setup, synced like code</title>
+  <meta name="description" content="opencode-sync is an open-source OpenCode plugin that syncs config, skills, agents, commands, AGENTS.md and MCP servers across machines through your own GitHub repo — with an encrypted vault for secrets and a pull request for every change.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2ecdf">
+
+  <!-- Open Graph / social. Replace RacFor4k and upload the social card from marketing/assets.md. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="opencode-sync — your OpenCode setup, synced like code">
+  <meta property="og:description" content="Sync OpenCode config, skills, agents, AGENTS.md and MCP servers across machines through your own GitHub repo. Secrets stay encrypted. Every change is a pull request.">
+  <meta property="og:url" content="https://RacFor4k.github.io/opencode-sync/">
+  <meta property="og:image" content="https://RacFor4k.github.io/opencode-sync/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline favicon: rust tile with a git-branch glyph. No external files. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b8431f'/%3E%3Cg fill='none' stroke='%23fbf8f1' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M22 46V18'/%3E%3Cpath d='M22 30c0 7 20 4 20 12'/%3E%3C/g%3E%3Ccircle cx='22' cy='46' r='5' fill='%23fbf8f1'/%3E%3Ccircle cx='22' cy='18' r='5' fill='%23fbf8f1'/%3E%3Ccircle cx='42' cy='42' r='5' fill='%23fbf8f1'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="opencode-sync, back to top">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="12" fill="#b8431f"/>
+          <g fill="none" stroke="#fbf8f1" stroke-width="5" stroke-linecap="round">
+            <path d="M22 46V18"/>
+            <path d="M22 30c0 7 20 4 20 12"/>
+          </g>
+          <circle cx="22" cy="46" r="5" fill="#fbf8f1"/>
+          <circle cx="22" cy="18" r="5" fill="#fbf8f1"/>
+          <circle cx="42" cy="42" r="5" fill="#fbf8f1"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">opencode-sync</span>
+          <span class="brand-meta">v0.1 · MIT · npm pending</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#how">How it works</a>
+        <a href="#security">Security</a>
+        <a href="#syncs">What syncs</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-github" href="https://github.com/RacFor4k/opencode-sync">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1h8v8M11 1 1 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>OpenCode V2 plugin · no backend</p>
+
+          <h1 id="hero-title">
+            Your OpenCode setup,
+            <em class="h1-em">synced like code.</em>
+          </h1>
+
+          <p class="lede">
+            opencode-sync keeps your config, skills, agents, commands, <code>AGENTS.md</code> and MCP servers in step across every machine — through a private GitHub repository you own, with an encrypted vault for secrets and a pull request for every change.
+          </p>
+
+          <div class="install" role="group" aria-label="Install command">
+            <div class="install-bar">
+              <span class="install-label">Install in OpenCode</span>
+              <span class="install-status"><span class="status-dot" aria-hidden="true"></span>npm publish pending</span>
+            </div>
+            <div class="install-row">
+              <pre class="install-cmd" id="install-cmd"><span class="prompt" aria-hidden="true">$</span> opencode plugin add opencode-sync</pre>
+              <button class="copy-btn" type="button" data-copy="opencode plugin add opencode-sync" aria-describedby="copy-status">Copy</button>
+            </div>
+            <p class="install-note" id="copy-status" aria-live="polite">
+              The npm package <code>opencode-sync</code> is not published yet. Until then, the <a href="https://github.com/RacFor4k/opencode-sync#readme">README</a> shows how to install from a local checkout.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/RacFor4k/opencode-sync#readme">
+              Read the README
+              <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1 6h10M7 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#how">See how a change travels</a>
+          </div>
+
+          <ul class="hero-facts" aria-label="Key properties">
+            <li>No backend</li>
+            <li>No telemetry</li>
+            <li>No account</li>
+            <li>MIT licensed</li>
+          </ul>
+        </div>
+
+        <!-- Illustration of the workflow. It is labelled as an illustration, not a screenshot. -->
+        <figure class="hero-art">
+          <div class="pr-card" role="img" aria-label="Illustration of a pull request from branch sync/work-laptop to main: keys appear only as file references, the encrypted vault is updated, and the secret scanner reports passed.">
+            <div class="pr-top">
+              <span class="pr-repo"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5h7l4 4v7h-11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 2.5v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> your-name / opencode-config</span>
+              <span class="pr-badge">Open</span>
+            </div>
+
+            <div class="pr-branches" aria-hidden="true">
+              <span class="chip chip-branch">sync/work-laptop</span>
+              <span class="pr-arrow">→</span>
+              <span class="chip chip-main">main</span>
+            </div>
+
+            <p class="pr-title">Add browser MCP, rotate EXA_API_KEY</p>
+
+            <div class="pr-diff" aria-hidden="true">
+              <div class="diff-head"><span class="diff-file">global/opencode.json</span><span class="diff-stat">+2 −1</span></div>
+              <div class="diff-line diff-del"><span class="diff-sign">−</span><span class="diff-code">"apiKey": "{file:.../old-key}"</span></div>
+              <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-code">"apiKey": "{file:.../exa-api-key}"</span></div>
+              <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-code">"command": ["npx", "@example/browser-mcp"]</span></div>
+              <div class="diff-line diff-vault"><span class="diff-sign">~</span><span class="diff-code">secrets.enc · ciphertext updated</span></div>
+            </div>
+
+            <div class="pr-checks" aria-hidden="true">
+              <span class="check-ok">✓ Secret scanner passed</span>
+              <span class="check-ok">✓ Vault encrypted on-device</span>
+            </div>
+
+            <div class="pr-foot" aria-hidden="true">
+              <span class="merge-btn">Merge pull request</span>
+              <span class="merge-hint">then the desktop pulls <code>main</code></span>
+            </div>
+          </div>
+          <figcaption>Illustration of the workflow — not a screenshot. The real UI ships with the plugin.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Manifest strip -->
+      <div class="manifest" aria-label="Artifacts that sync">
+        <div class="wrap manifest-inner">
+          <span class="manifest-label">Synced global artifacts</span>
+          <ul class="manifest-list">
+            <li><code>opencode.json(c)</code></li>
+            <li><code>cli.json</code></li>
+            <li><code>AGENTS.md</code></li>
+            <li><code>skills/</code></li>
+            <li><code>agents/</code></li>
+            <li><code>commands/</code></li>
+            <li>MCP server definitions</li>
+            <li class="manifest-aside">secrets travel encrypted, never in plaintext</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROBLEM ============================== -->
+    <section class="section problem" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-label"><span>01</span> The new-machine ritual</p>
+          <h2 id="problem-title">A new laptop used to mean a fresh start. Now it means a scavenger hunt.</h2>
+          <p class="section-lede">
+            Every new machine means rebuilding your AI coding setup: API keys, MCP servers, custom skills, prompts, keybinds. Copy-pasting dotfiles is fragile — and it only takes one careless <code>git add -A</code> to leak a key.
+          </p>
+        </header>
+
+        <div class="problem-grid">
+          <ol class="pain-list">
+            <li>
+              <span class="pain-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Which MCP servers do I actually use?</h3>
+                <p>Half of them live only in memory. One of them only works on Windows, and you find that out on the Linux box.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pain-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Where did I put that API key?</h3>
+                <p>Password manager, an old <code>.env</code>, a chat with yourself. Inline keys in <code>opencode.jsonc</code> are one commit away from history.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pain-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Did <code>AGENTS.md</code> move, or was that only on the desktop?</h3>
+                <p>Two machines, two versions, no diff to tell you which one is current.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pain-num" aria-hidden="true">04</span>
+              <div>
+                <h3>A copied folder never asks for consent.</h3>
+                <p>A synced config can install plugins and start MCP servers, which means running code on the new machine.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="term-card" role="img" aria-label="Humorous terminal illustration of the old way: copying the config folder into git, staging an inline API key, resetting, and then a Windows-only MCP server failing to start on Linux.">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">the old way — dotfiles and hope</span>
+            </div>
+            <pre class="term-body" aria-hidden="true"><span class="t-prompt">$</span> cp ~/.config/opencode ./opencode-config
+<span class="t-prompt">$</span> git add -A
+<span class="t-prompt">$</span> git diff --cached | grep -i api_key
+<span class="t-add">+    "apiKey": "demo-not-a-real-key"</span>
+<span class="t-prompt">$</span> git reset HEAD~0   <span class="t-comment"># phew</span>
+<span class="t-comment"># ...now on the Linux machine:</span>
+<span class="t-err">MCP server "windows-tools" failed to start</span>
+<span class="t-comment"># and on the laptop, AGENTS.md is two weeks old</span>
+<span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true">▌</span></pre>
+            <p class="term-caption">Works until it doesn’t.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW IT WORKS ============================== -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-label"><span>02</span> How it works</p>
+          <h2 id="how-title">Five steps. Then every change is a pull request.</h2>
+          <p class="section-lede">
+            One engine, two surfaces: a TUI inside OpenCode and a CLI for everything else. GitHub is the storage, the history and the review UI — there is nothing else to run.
+          </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-rail" aria-hidden="true"><span class="step-dot"></span><span class="step-line"></span></div>
+            <div class="step-body">
+              <p class="step-kicker">Step 1 · Install</p>
+              <h3>Add the plugin to OpenCode.</h3>
+              <p>One install gives you a TUI inside OpenCode — <code>/sync</code>, <code>/sync-setup</code>, <code>/sync-status</code>, a footer indicator and confirmation dialogs — and a CLI that uses the same engine.</p>
+              <p class="step-chip"><code>opencode plugin add opencode-sync</code></p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-rail" aria-hidden="true"><span class="step-dot"></span><span class="step-line"></span></div>
+            <div class="step-body">
+              <p class="step-kicker">Step 2 · Run /sync</p>
+              <h3>Create the repo in your own account.</h3>
+              <p>Pick your GitHub account, repository name and visibility. The default is <code>opencode-config</code>, private. There is no opencode-sync account and no backend between you and GitHub.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-rail" aria-hidden="true"><span class="step-dot"></span><span class="step-line"></span></div>
+            <div class="step-body">
+              <p class="step-kicker">Step 3 · Sanitize &amp; encrypt</p>
+              <h3>Keys move into an encrypted vault.</h3>
+              <p>Inline secrets are replaced with OpenCode’s native <code>{file:...}</code> references, and the real values go into an encrypted vault stored in the same repo. Your first pull request opens against <code>main</code>.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-rail" aria-hidden="true"><span class="step-dot"></span><span class="step-line"></span></div>
+            <div class="step-body">
+              <p class="step-kicker">Step 4 · New device</p>
+              <h3>Review the plan, confirm, unlock once.</h3>
+              <p>Connect the plugin to the same repo on another machine. You see what will be applied, explicitly confirm MCP servers and plugins, and enter the vault passphrase once — plus a one-time recovery code at setup. Secrets are written locally, with no manual key copying.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-rail" aria-hidden="true"><span class="step-dot step-dot-last"></span></div>
+            <div class="step-body">
+              <p class="step-kicker">Step 5 · Every day after</p>
+              <h3>Change, review, merge, pull.</h3>
+              <p>Every config change becomes a PR from your device branch, <code>sync/&lt;device&gt;</code>. Review the diff, merge it, and other devices pull it. Device-specific things — like a Windows-only MCP server — stay local and are never pushed.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="flow" role="img" aria-label="Branch flow: sync/laptop opens a pull request to main; sync/desktop opens a pull request to main; sync/wsl opens a pull request to main. Main is the shared setup.">
+          <div class="flow-row">
+            <span class="flow-side">
+              <span class="chip chip-branch">sync/laptop</span>
+              <span class="chip chip-branch">sync/desktop</span>
+              <span class="chip chip-branch">sync/wsl</span>
+            </span>
+            <span class="flow-arrows" aria-hidden="true">──PR──▶</span>
+            <span class="chip chip-main chip-lg">main</span>
+            <span class="flow-note">reviewed setup, one merge at a time</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SECURITY ============================== -->
+    <section class="section security" id="security" aria-labelledby="security-title">
+      <div class="wrap">
+        <header class="section-head section-head-dark">
+          <p class="section-label"><span>03</span> Security model</p>
+          <h2 id="security-title">Secrets are encrypted before they leave the device. The repo only ever sees ciphertext.</h2>
+          <p class="section-lede">
+            opencode-sync treats your GitHub repository as storage for secrets you’d rather not trust to storage. Encryption happens on your machine, before anything is committed or pushed.
+          </p>
+        </header>
+
+        <div class="sec-grid">
+          <div class="vault-facts">
+            <article class="vault-card">
+              <p class="vault-label">Cipher</p>
+              <h3>XChaCha20-Poly1305</h3>
+              <p>Every secret entry is encrypted with a random 256-bit vault key; entry names are bound as associated data, so tampered ciphertext fails instead of silently opening.</p>
+            </article>
+            <article class="vault-card">
+              <p class="vault-label">Key wrapping</p>
+              <h3>Argon2id-derived key</h3>
+              <p>The vault key is wrapped with a key derived from your passphrase using Argon2id (64 MiB, t=3, p=1). Unlocking means deriving that key and unwrapping.</p>
+            </article>
+            <article class="vault-card">
+              <p class="vault-label">Recovery</p>
+              <h3>One-time recovery code</h3>
+              <p>A 120-bit recovery code created at setup is a separate wrapping of the same vault key — a way back in without the passphrase.</p>
+            </article>
+            <article class="vault-card">
+              <p class="vault-label">Before every push</p>
+              <h3>Fail-closed secret scanner</h3>
+              <p>Checks for known vault values, common token patterns and unsanitized sensitive config fields. If something looks like a secret, the push is blocked — not warned about.</p>
+            </article>
+          </div>
+
+          <div class="sec-visual">
+            <div class="repo-sees">
+              <div class="repo-sees-head">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>What reaches the repository</span>
+              </div>
+              <div class="repo-line">
+                <span class="repo-tag repo-tag-no">never</span>
+                <code>"apiKey": "demo-not-a-real-key"</code>
+              </div>
+              <div class="repo-line">
+                <span class="repo-tag repo-tag-yes">committed</span>
+                <code>"apiKey": "{file:...}"</code>
+              </div>
+              <div class="repo-line">
+                <span class="repo-tag repo-tag-yes">committed</span>
+                <code>secrets.enc · 7c1e 9a04 f3d2 41b8 …</code>
+              </div>
+              <div class="repo-line">
+                <span class="repo-tag repo-tag-yes">committed</span>
+                <code>AGENTS.md · skills/ · agents/ · commands/</code>
+              </div>
+              <p class="repo-foot">Plaintext secrets never appear in PR diffs, PR descriptions or logs.</p>
+            </div>
+
+            <div class="consent-note">
+              <p class="vault-label">Nothing runs without a yes</p>
+              <p>Synced config can install packages or plugins and run MCP commands. On a new device, enabling MCP servers and plugins takes an explicit confirmation. Pull requests are the review gate before anything reaches <code>main</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="limits">
+          <h3 class="limits-title">Limits worth knowing before you rely on it</h3>
+          <ul>
+            <li><strong>Lose both the passphrase and the recovery code, and vault secrets cannot be recovered.</strong> Your config, skills, agents and commands are still safe in git.</li>
+            <li><strong>Public is opt-in, with a warning.</strong> Secrets stay encrypted either way, but configs, <code>AGENTS.md</code> and skills can contain personal paths and notes. The repo is private by default.</li>
+            <li><strong>Encryption protects secrets at rest in the repo.</strong> After unlock, the vault key is cached in a local file (mode 0600, best effort on Windows) so you aren’t asked for the passphrase on every sync. OS keychain storage is planned, not implemented yet — and once secrets are materialized, they are ordinary local files.</li>
+            <li><strong>Configs are normalized to canonical JSON.</strong> Comments in <code>opencode.jsonc</code> are not carried across devices.</li>
+            <li><strong>Only GitHub.com is supported right now</strong> (not GitHub Enterprise Server), and the Desktop GUI panel is not included yet — the TUI inside OpenCode and the CLI are.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WHAT SYNCS ============================== -->
+    <section class="section syncs" id="syncs" aria-labelledby="syncs-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-label"><span>04</span> Scope</p>
+          <h2 id="syncs-title">Know exactly what travels — and what stays put.</h2>
+          <p class="section-lede">
+            opencode-sync syncs global OpenCode artifacts, not your whole config directory. Some things are shared identity; some only make sense on this machine.
+          </p>
+        </header>
+
+        <div class="ledger-grid">
+          <div class="ledger ledger-yes">
+            <h3><span class="ledger-mark" aria-hidden="true">✓</span> Syncs across devices</h3>
+            <ul>
+              <li><code>opencode.json(c)</code> and <code>cli.json</code></li>
+              <li><code>AGENTS.md</code></li>
+              <li><code>skills/</code>, <code>agents/</code> and <code>commands/</code></li>
+              <li>MCP server definitions</li>
+              <li>The encrypted secret vault that backs your <code>{file:...}</code> references</li>
+            </ul>
+          </div>
+
+          <div class="ledger ledger-no">
+            <h3><span class="ledger-mark" aria-hidden="true">✕</span> Stays local or isn’t synced</h3>
+            <ul>
+              <li>Per-device enabled/disabled state — it is never pushed</li>
+              <li>Chat sessions, history, the SQLite database, logs and snapshots</li>
+              <li>OAuth login sessions for providers and MCP servers — sign in again with <code>/connect</code> and <code>/mcps</code></li>
+              <li>Project-level configs inside your repositories — they already live in project git</li>
+              <li>Hidden files, symlinks and files over 5 MB inside synced directories</li>
+              <li>Team or enterprise config management — opencode-sync is single-user, in your own repo</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="overlay-note" aria-label="Device-specific example">
+          <p class="overlay-label">Device-local overlay · example</p>
+          <p class="overlay-text">
+            A Windows-only MCP server never ships to Linux as a broken command. It is disabled on the Linux device instead — and per-device state is never pushed back to the repo.
+          </p>
+          <div class="overlay-chips" aria-hidden="true">
+            <span class="chip chip-win">Windows · windows-tools enabled</span>
+            <span class="chip chip-linux">Linux · windows-tools disabled</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== COMPARE ============================== -->
+    <section class="section compare" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-label"><span>05</span> Compared to the alternatives</p>
+          <h2 id="compare-title">Not a sync folder. Not a generic dotfiles manager.</h2>
+          <p class="section-lede">
+            Plenty of tools move files between machines. opencode-sync is about OpenCode’s specific risks: inline secrets, code-running MCP servers, and machines that genuinely need different settings.
+          </p>
+        </header>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="compare-caption">
+          <table class="compare-table">
+            <caption id="compare-caption">How opencode-sync compares with common ways of moving an OpenCode setup between machines.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Approach</th>
+                <th scope="col">Secrets safe in git?</th>
+                <th scope="col">Reviewed before it lands?</th>
+                <th scope="col">OpenCode-aware?</th>
+                <th scope="col">Device-specific state?</th>
+                <th scope="col">MCP consent on a new device?</th>
+                <th scope="col">No backend or extra account?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Manual copy or private dotfiles repo</th>
+                <td data-label="Secrets safe in git?">Only if you build that yourself</td>
+                <td data-label="Reviewed before it lands?">Only if you do it by hand</td>
+                <td data-label="OpenCode-aware?">No</td>
+                <td data-label="Device-specific state?">By hand</td>
+                <td data-label="MCP consent on a new device?">No</td>
+                <td data-label="No backend or extra account?">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Cloud sync (Dropbox, iCloud)</th>
+                <td data-label="Secrets safe in git?">No — plaintext in the cloud</td>
+                <td data-label="Reviewed before it lands?">No</td>
+                <td data-label="OpenCode-aware?">No</td>
+                <td data-label="Device-specific state?">No</td>
+                <td data-label="MCP consent on a new device?">No</td>
+                <td data-label="No backend or extra account?">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Dotfiles manager (chezmoi, yadm)</th>
+                <td data-label="Secrets safe in git?">Needs separate tooling</td>
+                <td data-label="Reviewed before it lands?">Git history; PRs optional</td>
+                <td data-label="OpenCode-aware?">No</td>
+                <td data-label="Device-specific state?">Manual templates</td>
+                <td data-label="MCP consent on a new device?">No</td>
+                <td data-label="No backend or extra account?">Mostly</td>
+              </tr>
+              <tr class="row-us">
+                <th scope="row"><span class="us-tag">opencode-sync</span></th>
+                <td data-label="Secrets safe in git?"><strong>Yes</strong> — encrypted vault in the repo</td>
+                <td data-label="Reviewed before it lands?"><strong>Yes</strong> — one PR per device</td>
+                <td data-label="OpenCode-aware?"><strong>Yes</strong></td>
+                <td data-label="Device-specific state?"><strong>Yes</strong> — overlay stays local</td>
+                <td data-label="MCP consent on a new device?"><strong>Yes</strong></td>
+                <td data-label="No backend or extra account?"><strong>Yes</strong> — GitHub is the only service</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Approaches are described in general; individual setups vary. Team-oriented products such as OpenCode Console solve a different, organization-wide problem — opencode-sync is personal, free and lives in your own repository.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <header class="section-head">
+          <p class="section-label"><span>06</span> Questions</p>
+          <h2 id="faq-title">Fair questions, straight answers.</h2>
+        </header>
+
+        <div class="faq-list">
+          <details>
+            <summary>Is opencode-sync free?</summary>
+            <div class="faq-body">
+              <p>Yes. It is open source under the MIT license, and there is nothing to subscribe to. The only thing it uses is a GitHub repository in your own account.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Where does my data live?</summary>
+            <div class="faq-body">
+              <p>In a repository in your GitHub account: the sanitized config, your skills and agents, the encrypted vault (<code>secrets.enc</code>) and the full history. opencode-sync has no backend, no account and no telemetry. GitHub is the storage, history and review UI. Only GitHub.com is supported right now — not GitHub Enterprise Server.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Do I have to make the repository public?</summary>
+            <div class="faq-body">
+              <p>No. It is private by default, and you choose the name and visibility. Public is opt-in with a warning: secrets stay encrypted either way, but configs, <code>AGENTS.md</code> and skills can contain personal paths and notes.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What happens if I forget my passphrase?</summary>
+            <div class="faq-body">
+              <p>At setup you receive a one-time recovery code, which is a second wrapping of the vault key and unlocks the vault without the passphrase. If you lose <em>both</em> the passphrase and the recovery code, the vault’s secrets cannot be recovered. Your config, skills, agents and commands are still in git.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Does it sync my chats, history or logins?</summary>
+            <div class="faq-body">
+              <p>No, on purpose. Chat sessions, history, the SQLite database, logs and snapshots are not synced. Neither are OAuth login sessions for providers or MCP servers — sign in again on the new device with <code>/connect</code> and <code>/mcps</code>. Project-level configs inside your repositories are not touched either; they already live in project git.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What stops a secret from ending up in git?</summary>
+            <div class="faq-body">
+              <p>Two layers. First, inline keys are replaced with OpenCode’s native <code>{file:...}</code> references before anything is committed, and the real values go into the encrypted vault. Second, a fail-closed scanner runs before every push and blocks it if it finds known vault values or something that matches common key patterns.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Will the comments in my opencode.jsonc survive?</summary>
+            <div class="faq-body">
+              <p>No. The synced <code>opencode.json(c)</code> is normalized to canonical JSON, so JSONC comments are not carried across devices and disappear from the local file after the first sync. The generated <code>README.md</code> and <code>sync.json</code> in the sync repository are managed by the plugin and are overwritten on sync.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Is it safe to connect a new machine?</summary>
+            <div class="faq-body">
+              <p>That is what the confirmation flow is for. A new device shows you the plan first, asks before enabling any MCP server or plugin (both run code), and only then unlocks the vault with your passphrase. After that, every change still passes through a pull request you review and merge.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What if one machine needs different settings?</summary>
+            <div class="faq-body">
+              <p>Device-specific state stays local. If an MCP server only works on Windows, it is disabled on your Linux machine instead of being synced as a broken command. Per-device enabled/disabled state is never pushed.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Which OpenCode versions and platforms does it support?</summary>
+            <div class="faq-body">
+              <p>It needs <strong>OpenCode V2</strong> (the plugin uses the V2 plugin API), Node.js 20+ for the CLI, <code>git</code>, and a GitHub account. It is built for using OpenCode across Windows, WSL, macOS and Linux. The TUI inside OpenCode and the CLI are implemented; a Desktop GUI part isn’t included yet. See the <a href="https://github.com/RacFor4k/opencode-sync#readme">README</a> for details.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Is it a team or company tool?</summary>
+            <div class="faq-body">
+              <p>No. opencode-sync is built for one person and their own repository. Teams and organizations have different needs — roles, shared secrets, audit — and team-oriented offerings such as OpenCode Console are the better fit there.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <div class="cta-copy">
+          <p class="section-label section-label-dark"><span>07</span> Take it for a spin</p>
+          <h2 id="cta-title">Stop rebuilding your setup.</h2>
+          <p>Install it once, review the first PR, and let the next laptop be a sync away instead of an evening.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-install">
+            <pre class="install-cmd"><span class="prompt" aria-hidden="true">$</span> opencode plugin add opencode-sync</pre>
+            <button class="copy-btn copy-btn-dark" type="button" data-copy="opencode plugin add opencode-sync">Copy</button>
+          </div>
+          <p class="cta-note">npm package publishing is pending — the <a href="https://github.com/RacFor4k/opencode-sync#readme">README</a> has the current install steps and requirements.</p>
+          <div class="cta-buttons">
+            <a class="btn btn-light" href="https://github.com/RacFor4k/opencode-sync">View on GitHub</a>
+            <a class="btn btn-outline-light" href="https://github.com/RacFor4k/opencode-sync#readme">Read the README</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="opencode-sync, back to top">
+          <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" rx="12" fill="#b8431f"/>
+            <g fill="none" stroke="#fbf8f1" stroke-width="5" stroke-linecap="round">
+              <path d="M22 46V18"/>
+              <path d="M22 30c0 7 20 4 20 12"/>
+            </g>
+            <circle cx="22" cy="46" r="5" fill="#fbf8f1"/>
+            <circle cx="22" cy="18" r="5" fill="#fbf8f1"/>
+            <circle cx="42" cy="42" r="5" fill="#fbf8f1"/>
+          </svg>
+          <span class="brand-name">opencode-sync</span>
+        </a>
+        <p>Sync your OpenCode setup across all your machines through a private GitHub repository — without leaking secrets.</p>
+        <p class="footer-small">MIT licensed · No cookies or analytics on this page.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/RacFor4k/opencode-sync">GitHub repository</a></li>
+          <li><a href="https://github.com/RacFor4k/opencode-sync#readme">README &amp; quickstart</a></li>
+          <li><a href="https://github.com/RacFor4k/opencode-sync/issues">Issues</a></li>
+          <li><a href="https://github.com/RacFor4k/opencode-sync/releases">Releases</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#security">Security model</a></li>
+          <li><a href="#syncs">What syncs</a></li>
+          <li><a href="#compare">Comparison</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Good to know</h2>
+        <ul class="footer-plain">
+          <li>Private repo by default</li>
+          <li>No backend, no telemetry, no account</li>
+          <li>Lose passphrase + recovery code → vault secrets unrecoverable</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>opencode-sync is a community plugin, not an official OpenCode project. OpenCode is a project of Anomaly.</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Progressive enhancement only: the install command is fully visible and selectable without JS.
+    (function () {
+      var buttons = document.querySelectorAll('[data-copy]');
+      if (!buttons.length) return;
+
+      function legacyCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      buttons.forEach(function (button) {
+        var original = button.textContent;
+        var timer;
+        button.addEventListener('click', function () {
+          var text = button.getAttribute('data-copy');
+          var done = function (ok) {
+            button.textContent = ok ? 'Copied' : 'Select & copy';
+            clearTimeout(timer);
+            timer = setTimeout(function () { button.textContent = original; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+          } else {
+            done(legacyCopy(text));
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

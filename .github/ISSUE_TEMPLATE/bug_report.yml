@@ -1,0 +1,58 @@
+name: Bug report
+description: Something broke while syncing, sanitizing or applying a plan.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste API keys, passphrases, recovery codes or vault contents.** Redact usernames in paths.
+        Security problems: report them privately as described in SECURITY.md instead of opening a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: opencode-sync version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: opencode
+    attributes:
+      label: OpenCode version and major line
+      placeholder: "output of `opencode --version` (V1 or V2)"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS, shell and Node version
+      placeholder: "Windows 11 + PowerShell, Node 22; or WSL2 Ubuntu 24.04, Node 22"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - TUI (/sync)
+        - CLI
+        - GitHub repo / PR creation
+        - Joining an existing repo on a new device
+        - Vault unlock or secrets materialization
+        - Secret scanner
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce, then actual vs expected. Logs without secrets are welcome.
+    validations:
+      required: true
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed keys, passphrases, recovery codes and vault contents from this report.
+          required: true
