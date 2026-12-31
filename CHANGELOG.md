@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.1
+
+- Published as `@racfor/opencode-sync` on npm (the unscoped `opencode-sync` name is rejected by npm as too similar to an existing package).
+- README: npm badges, install from npm, links to the landing page and architecture write-up. Valid `bin` path for the CLI.
+
+## 0.1.0 — first public release
 
 First public cut.
 

@@ -1,5 +1,10 @@
 # opencode-sync
 
+[![npm version](https://img.shields.io/npm/v/@racfor/opencode-sync?color=b8431f)](https://www.npmjs.com/package/@racfor/opencode-sync)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![OpenCode V2](https://img.shields.io/badge/OpenCode-V2-b8431f)](https://opencode.ai/docs/build/plugins/)
+[![GitHub stars](https://img.shields.io/github/stars/RacFor4k/opencode-sync?style=social)](https://github.com/RacFor4k/opencode-sync/stargazers)
+
 > **Status:** pre-1.0 (`0.1.0`) — published on npm as [`@racfor/opencode-sync`](https://www.npmjs.com/package/@racfor/opencode-sync).
 
 Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, commands, `AGENTS.md`, MCP servers — across all your machines through **your own GitHub repository**, without leaking secrets.
@@ -15,6 +20,10 @@ Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, comm
 ## Install
 
 Requirements: OpenCode V2 (the plugin uses the V2 plugin API), Node.js 20+ for the CLI, `git`, and a GitHub account.
+
+- npm: https://www.npmjs.com/package/@racfor/opencode-sync
+- landing page: https://racfor4k.github.io/opencode-sync/
+- architecture write-up: [How I sync OpenCode config, skills and MCP servers across machines without leaking API keys](https://dev.to/racfor4k/how-i-sync-opencode-config-skills-and-mcp-servers-across-machines-without-leaking-api-keys-20pi)
 
 ```sh
 opencode plugin add @racfor/opencode-sync
