@@ -38,7 +38,7 @@
     "./rpc": "./src/rpc.ts"
   },
   "bin": {
-    "opencode-sync": "./dist/cli.js"
+    "opencode-sync": "dist/cli.js"
   },
   "files": [
     "src",
