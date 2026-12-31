@@ -3,7 +3,7 @@
 > **Status:** Draft. Publish only after the pre-publish gate is green.
 >
 > **Pre-publish gate**
-> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add opencode-sync` works on a clean machine. **The install section at the end of the article assumes this; do not publish before it is true.**
+> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add @racfor/opencode-sync` works on a clean machine. **The install section at the end of the article assumes this; do not publish before it is true.**
 > - [ ] `RacFor4k` replaced everywhere.
 > - [ ] Cover image exported from `assets.md` (1000×420 or 1280×640 works; dev.to crops to 1000×420 for the feed).
 > - [ ] If this article also lives on your own site or the repo's docs, publish there first and set `canonical_url` below. If dev.to is the original, remove `canonical_url`.
@@ -214,7 +214,7 @@ On Windows PowerShell:
 git clone https://github.com/RacFor4k/opencode-sync "$env:USERPROFILE\.config\opencode\plugins\opencode-sync"
 ```
 
-Then reload OpenCode and run `/sync`. Once the npm package is live, `opencode plugin add opencode-sync` will also work.
+Then reload OpenCode and run `/sync`. Once the npm package is live, `opencode plugin add @racfor/opencode-sync` will also work.
 
 The code, the README and the security notes live here: **https://github.com/RacFor4k/opencode-sync**
 

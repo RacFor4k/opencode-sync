@@ -3,7 +3,7 @@
 > **Status:** Draft. Do not post until the pre-publish gate is green.
 >
 > **Pre-publish gate**
-> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add opencode-sync` works on a clean machine.
+> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add @racfor/opencode-sync` works on a clean machine.
 > - [ ] `RacFor4k` replaced with your GitHub username.
 > - [ ] You have read `https://www.reddit.com/r/selfhosted/about/rules` and the current pinned threads **today**.
 
@@ -42,7 +42,7 @@ What it does:
 
 Not included: sessions/history/SQLite/logs/snapshots, OAuth logins, project-level configs. Configs are normalized to canonical JSON (JSONC comments don't carry over); hidden files, symlinks and files >5 MB in synced directories are skipped. Lose the passphrase and recovery code and vault secrets are gone (config and skills stay in git). Single user + own repo, not a team tool. GitHub.com only (no GitHub Enterprise Server).
 
-Requires OpenCode V2 (V2 plugin API), Node.js 20+ for the CLI, git, and a GitHub account. Install: `opencode plugin add opencode-sync` (npm package — see repo for current status; until then a local checkout works). Repo + README + security model: https://github.com/RacFor4k/opencode-sync
+Requires OpenCode V2 (V2 plugin API), Node.js 20+ for the CLI, git, and a GitHub account. Install: `opencode plugin add @racfor/opencode-sync` (npm package — see repo for current status; until then a local checkout works). Repo + README + security model: https://github.com/RacFor4k/opencode-sync
 
 Happy to answer questions about the crypto, the git layout or why I didn't build a server.
 ```
@@ -85,7 +85,7 @@ Secrets are encrypted on-device before they ever leave it: every entry is encryp
 No chat sessions, history, SQLite DB, logs or snapshots. No OAuth login sessions for providers or MCP servers (sign in again on the new device). No project-level configs. Configs are normalized to canonical JSON, so `opencode.jsonc` comments are not carried across devices; hidden files, symlinks and files over 5 MB in synced directories are skipped. If you lose both the passphrase and the recovery code, the vault can't be recovered. Single user, own repo — not a team config manager. Only GitHub.com is supported (not GitHub Enterprise Server).
 
 **Try it / requirements**
-Requires OpenCode V2 (V2 plugin API), Node.js 20+ for the CLI, git, and a GitHub account. Install: `opencode plugin add opencode-sync` (npm publish status in the repo; until then the README documents a local-checkout install). CLI with the same engine is included (`opencode-sync setup|attach|status|sync|merge|unlock|…`); TUI inside OpenCode (`/sync`, `/sync-setup`, `/sync-status`, footer indicator).
+Requires OpenCode V2 (V2 plugin API), Node.js 20+ for the CLI, git, and a GitHub account. Install: `opencode plugin add @racfor/opencode-sync` (npm publish status in the repo; until then the README documents a local-checkout install). CLI with the same engine is included (`opencode-sync setup|attach|status|sync|merge|unlock|…`); TUI inside OpenCode (`/sync`, `/sync-setup`, `/sync-status`, footer indicator).
 
 Repo, README, security model and limitations: https://github.com/RacFor4k/opencode-sync
 

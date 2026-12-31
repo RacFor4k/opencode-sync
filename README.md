@@ -1,6 +1,6 @@
 # opencode-sync
 
-> **Status:** pre-1.0 (`0.1.0`). Public repo is live; npm publishing is pending (install via `git clone` below).
+> **Status:** pre-1.0 (`0.1.0`) — published on npm as [`@racfor/opencode-sync`](https://www.npmjs.com/package/@racfor/opencode-sync).
 
 Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, commands, `AGENTS.md`, MCP servers — across all your machines through **your own GitHub repository**, without leaking secrets.
 
@@ -16,7 +16,13 @@ Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, comm
 
 Requirements: OpenCode V2 (the plugin uses the V2 plugin API), Node.js 20+ for the CLI, `git`, and a GitHub account.
 
-Clone the plugin straight into OpenCode's global plugins directory — no npm account or build step needed:
+```sh
+opencode plugin add @racfor/opencode-sync
+```
+
+The npm package is scoped (`@racfor/opencode-sync`) because npm rejects the unscoped name `opencode-sync` as too similar to an existing package.
+
+Prefer not to use npm? Clone the plugin straight into OpenCode's global plugins directory — no build step needed:
 
 ```sh
 # macOS / Linux / Git Bash
@@ -28,7 +34,7 @@ git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/o
 git clone https://github.com/RacFor4k/opencode-sync "$env:USERPROFILE\.config\opencode\plugins\opencode-sync"
 ```
 
-Reload OpenCode (or run `/reload`) — the plugin is discovered automatically and loads its TypeScript sources directly. The `opencode-sync` npm package is prepared but not published yet; once it is live, `opencode plugin add opencode-sync` will also work. (In OpenCode 2.6.6, installing Git dependencies through `opencode plugin add github:...` fails in the built-in package manager, so cloning into the plugins folder is the verified path today.)
+Reload OpenCode (or run `/reload`) — the plugin is discovered automatically and loads its TypeScript sources directly.
 
 GitHub access is resolved in this order:
 
@@ -48,13 +54,13 @@ GitHub access is resolved in this order:
 The same engine is available without OpenCode:
 
 ```sh
-npx opencode-sync setup        # create repo + vault + first PR
-npx opencode-sync attach       # connect this device to an existing sync repo
-npx opencode-sync status
-npx opencode-sync sync         # pull incoming, confirm MCP, push local changes as a PR
-npx opencode-sync merge        # merge this device's open PR
-npx opencode-sync unlock       # unlock the vault (--recovery for the recovery code)
-npx opencode-sync mcp disable <server>
+npx @racfor/opencode-sync setup        # create repo + vault + first PR
+npx @racfor/opencode-sync attach       # connect this device to an existing sync repo
+npx @racfor/opencode-sync status
+npx @racfor/opencode-sync sync         # pull incoming, confirm MCP, push local changes as a PR
+npx @racfor/opencode-sync merge        # merge this device's open PR
+npx @racfor/opencode-sync unlock       # unlock the vault (--recovery for the recovery code)
+npx @racfor/opencode-sync mcp disable <server>
 ```
 
 Run `opencode-sync help` for all commands and flags.

@@ -142,7 +142,7 @@ Include three labels on the side: "No backend", "No telemetry", "No account". Do
 | --- | --- | --- | --- |
 | 0:00–0:08 | Cold open | "New laptop. Same scavenger hunt: keys, MCP servers, skills, AGENTS.md." | Quick cuts of a terminal and a blank config, a dummy key pasted, a "git status" showing an untracked config with a key — then a hard cut. |
 | 0:08–0:18 | What it is | "opencode-sync — sync your OpenCode setup through your own GitHub repo." | Landing page or title card + GitHub repo page. |
-| 0:18–0:32 | First run | "1. Install. 2. /sync. 3. Pick account, repo name, visibility." | Type `opencode plugin add opencode-sync` (once npm is live), then `/sync` on the laptop; show the private-default choice and the passphrase + one-time recovery code step (never real values). |
+| 0:18–0:32 | First run | "1. Install. 2. /sync. 3. Pick account, repo name, visibility." | Type `opencode plugin add @racfor/opencode-sync` (once npm is live), then `/sync` on the laptop; show the private-default choice and the passphrase + one-time recovery code step (never real values). |
 | 0:32–0:48 | Sanitize + first PR | "Inline keys become {file:...} references. Values go to secrets.enc. First PR opens." | Show the plan, then the PR diff (Shot 3). |
 | 0:48–1:02 | Review like code | "Every device has its own branch. Review the diff, merge." | Scroll the PR; click merge. |
 | 1:02–1:22 | New device | "On the desktop: review the plan, confirm MCP servers, enter the passphrase once." | Desktop `/sync`; confirmation dialog; passphrase dots; success. |
@@ -187,7 +187,7 @@ All cards use the landing-page visual language: warm paper `#F3EEE2`, ink `#1614
 ### Product Hunt
 
 - **Thumbnail 240×240:** ink `#16140F` square, rust branch glyph (a line from a small square to a filled circle), no text smaller than 40 px; or the wordmark `os` in mono over paper.
-- **Gallery 1270×760 (slide 1, hero):** paper background; eyebrow `OPENCODE PLUGIN · MIT`; headline `Sync your OpenCode setup across machines.`; subline `Private GitHub repo. One PR per device. Encrypted vault for API keys.`; small terminal strip showing `opencode plugin add opencode-sync`.
+- **Gallery 1270×760 (slide 1, hero):** paper background; eyebrow `OPENCODE PLUGIN · MIT`; headline `Sync your OpenCode setup across machines.`; subline `Private GitHub repo. One PR per device. Encrypted vault for API keys.`; small terminal strip showing `opencode plugin add @racfor/opencode-sync`.
 - **Gallery slides 2–6:** captions from Shots 2–6 above, each on a 1270×760 frame with the screenshot centered and the caption in a 2-line footer.
 
 ### Habr cover — 1200×630

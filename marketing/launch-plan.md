@@ -14,7 +14,7 @@
 | `RacFor4k` | The GitHub account hosting `opencode-sync` |
 | `https://github.com/RacFor4k/opencode-sync` | Real repo URL |
 | `https://RacFor4k.github.io/opencode-sync/` | Real GitHub Pages URL |
-| `opencode plugin add opencode-sync` | Works only after npm publish. Until then, every asset's "pre-publish gate" stays red |
+| `opencode plugin add @racfor/opencode-sync` | Works only after npm publish. Until then, every asset's "pre-publish gate" stays red |
 
 **npm status:** `opencode-sync` is **not published yet** (npm registry returned 404 on 2026-12-31). The README documents a pre-publish fallback: run `npm install && npm run build` in a checkout and add its absolute path to `plugins` in `~/.config/opencode/opencode.json` (or copy the directory to `~/.config/opencode/plugins/opencode-sync`), then reload OpenCode — `opencode plugin add` accepts only npm/Git specifiers. That is good for early testers and a private beta, **not** good enough for Show HN / Product Hunt / launch posts. Every post file has a pre-publish gate at the top. Do not publish any post that still assumes a live npm install.
 
@@ -23,7 +23,7 @@
 **Hard gates before the first public post**
 
 1. npm publish done (or an officially documented, one-command install path exists and every asset is updated to match). For Show HN and Product Hunt specifically: npm publish must be live.
-2. `opencode plugin add opencode-sync` verified on a **clean machine**, ideally two OSes (e.g. Windows + WSL and Linux or macOS).
+2. `opencode plugin add @racfor/opencode-sync` verified on a **clean machine**, ideally two OSes (e.g. Windows + WSL and Linux or macOS).
 3. Repo public; README has one-liner, install, quickstart, "what syncs / what doesn't", security model, limitations, compatibility (**OpenCode V2 only** per README — `awesome-opencode` requires this statement). `LICENSE` (MIT) and `SECURITY.md` are present.
 4. GitHub listing done from `github-listing.md`: description, website, topics, social preview, Discussions on, 3 pinned issues, optional `ISSUE_TEMPLATE/config.yml`.
 5. Landing page deployed from `site/` to GitHub Pages (`.github/workflows/pages.yml` already uploads `marketing/site`; enable Pages with "GitHub Actions" as the source and add `social-card.png` to `marketing/site/`).
@@ -121,7 +121,7 @@ Verification legend: **[V]** verified directly on 2026-12-31 · **[3P]** from a 
 
 ### 3.1 Hacker News — Show HN — **verified**
 - **Verified rules (news.ycombinator.com/showhn.html, 2026-12-31):** Show HN is for something you made that people can try; title begins with "Show HN"; on-topic = things people can run; must be non-trivial and personal; you must be around to discuss; don't post before users can try it; don't ask friends to upvote or comment.
-- **Implication:** Show HN is **gated on npm publish + clean install**. A "coming soon" Show HN violates the rules and wastes the post. The README's pre-publish fallback (build from a checkout, add its absolute path to `plugins` in `~/.config/opencode/opencode.json`) is fine for private testers but too much friction for HN — wait for `opencode plugin add opencode-sync` to just work.
+- **Implication:** Show HN is **gated on npm publish + clean install**. A "coming soon" Show HN violates the rules and wastes the post. The README's pre-publish fallback (build from a checkout, add its absolute path to `plugins` in `~/.config/opencode/opencode.json`) is fine for private testers but too much friction for HN — wait for `opencode plugin add @racfor/opencode-sync` to just work.
 - **How:** URL = repo, text = body from `posts/show-hn.md`; title = `Show HN: opencode-sync – Sync OpenCode config and MCP servers via GitHub` (72 chars).
 - **When:** Week 3, Thursday, 13:00–16:00 UTC (08:00–11:00 US Eastern) — **[A]** timing heuristic, not a rule. Give HN a day of its own.
 - **Etiquette:** answer every technical question for 4–6 hours; concede valid criticism and say what you'll change; no link-dropping, no "please upvote"; if it doesn't get traction, don't repost immediately (HN allows reposts only after a quiet story, and later with a real update).

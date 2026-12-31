@@ -63,7 +63,7 @@ Thanks for your time,
 
 ## Console-specific note (`hello@console.dev`)
 
-Console reviews tools against published criteria and separates reviews from sponsorship. Make their job easy: in the first email, answer their criteria in one line each — developer-first (yes: OpenCode V2 users), self-service (yes: `opencode plugin add opencode-sync`, no signup), actively maintained (link to commits/releases), docs (README + SECURITY.md + landing page), CLI/API (CLI + TUI + config), security/privacy (client-side encryption, no backend/telemetry, a threat-model section). Mention it is **pre-1.0 (0.1.0)**, which fits their "betas and previews" section, and say plainly what it does not do. Their page says: "Email hello@console.dev with the details and we'll happily take a look."
+Console reviews tools against published criteria and separates reviews from sponsorship. Make their job easy: in the first email, answer their criteria in one line each — developer-first (yes: OpenCode V2 users), self-service (yes: `opencode plugin add @racfor/opencode-sync`, no signup), actively maintained (link to commits/releases), docs (README + SECURITY.md + landing page), CLI/API (CLI + TUI + config), security/privacy (client-side encryption, no backend/telemetry, a threat-model section). Mention it is **pre-1.0 (0.1.0)**, which fits their "betas and previews" section, and say plainly what it does not do. Their page says: "Email hello@console.dev with the details and we'll happily take a look."
 
 ## AI Coding Weekly note
 
@@ -78,7 +78,7 @@ They summarize public stories from engineers, so pitch the **DEV article** rathe
 ```
 Hi [Name] — your [specific video title, month] on [specific thing they covered] is why I'm writing.
 
-I built opencode-sync, an MIT-licensed OpenCode plugin that syncs config, skills, agents and MCP servers across machines via your own GitHub repo, with secrets in an encrypted vault and a PR per device. It's installable today: opencode plugin add opencode-sync
+I built opencode-sync, an MIT-licensed OpenCode plugin that syncs config, skills, agents and MCP servers across machines via your own GitHub repo, with secrets in an encrypted vault and a PR per device. It's installable today: opencode plugin add @racfor/opencode-sync
 
 If it's useful for a video, I can send a 90-second demo clip, clean b-roll, or set up a 15-minute call. No strings and no expectations — and if it's not a fit for your channel, no problem at all.
 
@@ -92,7 +92,7 @@ If it's useful for a video, I can send a 90-second demo clip, clean b-roll, or s
 ## Follow-up (send once, 5–7 business days later, same thread)
 
 ```
-Hi [Name] — just floating this once in case it got buried. opencode-sync is live and installable (opencode plugin add opencode-sync), and I've added [one concrete update, e.g. "the architecture write-up" / "a demo video"] since my last note: [link].
+Hi [Name] — just floating this once in case it got buried. opencode-sync is live and installable (opencode plugin add @racfor/opencode-sync), and I've added [one concrete update, e.g. "the architecture write-up" / "a demo video"] since my last note: [link].
 
 If it's not a fit for [outlet], no worries — I'll stop here.
 

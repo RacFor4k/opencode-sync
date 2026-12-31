@@ -58,7 +58,7 @@ opencode-sync is an OpenCode plugin (+ CLI on the same engine) that:
 
 No backend, no account, no telemetry. What it does NOT sync: sessions/history/SQLite/logs/snapshots, OAuth logins, project-level configs. Configs are normalized to canonical JSON, so `opencode.jsonc` comments are not carried across devices. Lose the passphrase and the recovery code and vault secrets are unrecoverable (config and skills stay in git). Needs OpenCode V2 (V2 plugin API), Node 20+ for the CLI, git, and a GitHub.com account.
 
-Install: `opencode plugin add opencode-sync`
+Install: `opencode plugin add @racfor/opencode-sync`
 Repo + security model: https://github.com/RacFor4k/opencode-sync
 
 Curious what the local-first crowd thinks: is "own GitHub repo + client-side encrypted vault" a reasonable trade-off for you, or would a purely LAN/self-hosted remote be the only version you'd use? Honest answers welcome.
@@ -89,7 +89,7 @@ Secrets: inline keys are rewritten to OpenCode `{file:...}` references, and the 
 Not for sessions/history/OAuth logins/project configs. Configs are normalized to canonical JSON, so `opencode.jsonc` comments don't carry over. If you lose the passphrase and the recovery code, secrets are gone.
 
 Repo + README: https://github.com/RacFor4k/opencode-sync
-Install: `opencode plugin add opencode-sync` (needs OpenCode V2; Node 20+ for the CLI; git; GitHub.com)
+Install: `opencode plugin add @racfor/opencode-sync` (needs OpenCode V2; Node 20+ for the CLI; git; GitHub.com)
 
 Feedback on the security model very welcome.
 ```
@@ -153,7 +153,7 @@ Author here. `opencode-sync` is an OpenCode plugin + CLI that syncs global OpenC
 
 Not included: sessions/history/DB/logs/OAuth logins/project configs. Configs are normalized to canonical JSON (JSONC comments dropped); hidden files, symlinks and files >5 MB are skipped; only GitHub.com is supported.
 
-Requires OpenCode V2, Node 20+ for the CLI, git. Install: `opencode plugin add opencode-sync`
+Requires OpenCode V2, Node 20+ for the CLI, git. Install: `opencode plugin add @racfor/opencode-sync`
 https://github.com/RacFor4k/opencode-sync
 ```
 

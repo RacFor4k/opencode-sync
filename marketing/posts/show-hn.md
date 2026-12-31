@@ -3,7 +3,7 @@
 > **Status:** Draft. Do not post until the pre-publish gate is green.
 >
 > **Pre-publish gate**
-> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add opencode-sync` works on a clean machine.
+> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add @racfor/opencode-sync` works on a clean machine.
 > - [ ] Repo is public, README has a quickstart, security model and limitations section.
 > - [ ] You have replaced `RacFor4k` in the copy below.
 > - [ ] You can stay in the thread for 4–6 hours.
@@ -61,7 +61,7 @@ What it does:
 
 What it doesn't do, on purpose: it doesn't sync chat sessions, history, the SQLite database, logs or snapshots. It doesn't sync provider or MCP OAuth sessions, so you sign in again on the new device. It never touches project-level configs inside your repos. Your opencode.jsonc comments don't survive sync either: configs are normalized to canonical JSON. And if you lose both the passphrase and the recovery code, the vault can't be recovered: your config and skills are still safe in git, but the secrets are gone. One more honest detail: after unlock, the vault key is kept in a local file (mode 0600), not the OS keychain yet. It's built for one person with their own repo, not for teams.
 
-It's MIT-licensed. It needs OpenCode V2 and Node.js 20+ for the CLI. Install: opencode plugin add opencode-sync
+It's MIT-licensed. It needs OpenCode V2 and Node.js 20+ for the CLI. Install: opencode plugin add @racfor/opencode-sync
 
 Code, README and the security model: https://github.com/RacFor4k/opencode-sync
 

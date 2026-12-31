@@ -3,7 +3,7 @@
 > **Status:** Draft. Do not post until the pre-publish gate is green.
 >
 > **Pre-publish gate**
-> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add opencode-sync` works on a clean machine.
+> - [ ] `opencode-sync` is published to npm (pending as of 2026-12-31) and `opencode plugin add @racfor/opencode-sync` works on a clean machine.
 > - [ ] `RacFor4k` replaced with your GitHub username.
 > - [ ] Repo public, README quickstart works, limitations section present.
 > - [ ] One GIF or screenshot attached (see `assets.md`; GIF of `/sync` works best).
@@ -53,7 +53,7 @@ I've been working on **opencode-sync** to fix that. Full disclosure: I'm the aut
 
 **What it doesn't do:** chat sessions/history/SQLite/logs/snapshots, provider or MCP OAuth logins (you sign in again on the new device), or project-level configs inside your repos. Configs are normalized to canonical JSON, so `opencode.jsonc` comments don't survive sync. If you lose both the passphrase and the recovery code, the secrets are unrecoverable (config and skills are still in git). It's a personal tool, not a team config manager. GitHub.com only for now.
 
-Install: `opencode plugin add opencode-sync` (needs OpenCode V2; Node 20+ for the CLI)
+Install: `opencode plugin add @racfor/opencode-sync` (needs OpenCode V2; Node 20+ for the CLI)
 Repo + README: https://github.com/RacFor4k/opencode-sync
 
 I'd mainly like feedback from people who actually run OpenCode on 2+ machines, especially Windows + WSL: does the PR-per-device flow match how you'd want to review config changes, and is there anything in the encryption or scanner design you'd poke at? Happy to answer anything.
@@ -83,7 +83,7 @@ What it does, briefly:
 
 Not included: sessions/history/DB/logs/snapshots, OAuth logins, project-level configs. Heads-up: `opencode.json(c)` is normalized to canonical JSON, so JSONC comments don't survive sync; hidden files, symlinks and files >5 MB in synced directories are skipped; same-key edits on two devices are reported as conflicts rather than overwritten. Losing passphrase + recovery code means losing vault secrets (config/skills remain in git). Needs OpenCode V2 (V2 plugin API), Node 20+ for the CLI, git, GitHub.com.
 
-Install: `opencode plugin add opencode-sync` — https://github.com/RacFor4k/opencode-sync
+Install: `opencode plugin add @racfor/opencode-sync` — https://github.com/RacFor4k/opencode-sync
 
 Happy to go deep on the crypto or the git/PR flow if useful. Genuinely interested in how you'd want the device overlay to behave when the same skill or MCP server is configured differently on two machines.
 ```

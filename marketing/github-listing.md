@@ -4,7 +4,7 @@
 >
 > **Placeholders:** `RacFor4k` = the GitHub account that hosts the repo. Replace everywhere before publishing.
 >
-> **Repo state checked 2026-12-31 (reads only, latest revision):** `README.md`, `SECURITY.md`, `LICENSE` (MIT), `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/ARCHITECTURE.md`, `.github/ISSUE_TEMPLATE/{bug_report,feature_request,install_problem}.yml`, `.github/pull_request_template.md`, `.github/workflows/{ci,pages}.yml` and `package.json` exist. `package.json` already carries the 101-char description and 18 discovery keywords; README has a status line ("pre-1.0 (0.1.0) … npm publishing is pending"), states **OpenCode V2 only** (`opencode plugin add opencode-sync`, Node.js 20+ for the CLI), and documents a pre-publish fallback (build from checkout, add its absolute path to `plugins` — `opencode plugin add` accepts only npm/Git specifiers). `.github/workflows/pages.yml` already deploys `marketing/site` to GitHub Pages on push to `main`.
+> **Repo state checked 2026-12-31 (reads only, latest revision):** `README.md`, `SECURITY.md`, `LICENSE` (MIT), `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/ARCHITECTURE.md`, `.github/ISSUE_TEMPLATE/{bug_report,feature_request,install_problem}.yml`, `.github/pull_request_template.md`, `.github/workflows/{ci,pages}.yml` and `package.json` exist. `package.json` already carries the 101-char description and 18 discovery keywords; README has a status line ("pre-1.0 (0.1.0) … npm publishing is pending"), states **OpenCode V2 only** (`opencode plugin add @racfor/opencode-sync`, Node.js 20+ for the CLI), and documents a pre-publish fallback (build from checkout, add its absolute path to `plugins` — `opencode plugin add` accepts only npm/Git specifiers). `.github/workflows/pages.yml` already deploys `marketing/site` to GitHub Pages on push to `main`.
 
 ---
 
@@ -270,7 +270,7 @@ body:
     id: command
     attributes:
       label: Install command used
-      placeholder: "opencode plugin add opencode-sync"
+      placeholder: "opencode plugin add @racfor/opencode-sync"
     validations:
       required: true
   - type: input
@@ -410,7 +410,7 @@ Marketing assets reference `SECURITY.md` as the reporting route — keep that li
 
 ## Install / upgrade
 ```sh
-opencode plugin add opencode-sync
+opencode plugin add @racfor/opencode-sync
 ```
 
 ## Known limitations
@@ -460,7 +460,7 @@ opencode-sync is an OpenCode plugin (with a CLI sharing the same engine) that sy
 
 ## Install
 ```sh
-opencode plugin add opencode-sync
+opencode plugin add @racfor/opencode-sync
 ```
 
 ## Feedback
@@ -533,7 +533,7 @@ Suggested submission issue text:
 ```
 Name: opencode-sync
 Repo: https://github.com/RacFor4k/opencode-sync
-npm: opencode-sync
+npm: @racfor/opencode-sync
 Category: plugin
 Summary: Sync global OpenCode config, skills, agents, commands and MCP server definitions across machines via a GitHub repo you own — PR per device, encrypted vault for API keys, fail-closed secret scanner, no backend or telemetry.
 OpenCode version: V2 (uses the V2 plugin API); Node.js 20+ for the CLI

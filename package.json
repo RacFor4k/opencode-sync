@@ -1,5 +1,5 @@
 {
-  "name": "opencode-sync",
+  "name": "@racfor/opencode-sync",
   "version": "0.1.0",
   "description": "Sync your OpenCode config, skills, AGENTS.md and MCP servers across devices via your own GitHub repo.",
   "license": "MIT",

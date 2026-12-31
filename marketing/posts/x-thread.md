@@ -3,7 +3,7 @@
 > **Status:** Draft. Do not post until the pre-publish gate is green.
 >
 > **Pre-publish gate**
-> - [ ] `opencode-sync` published to npm (pending as of 2026-12-31); `opencode plugin add opencode-sync` verified. (Until then the repo README documents a local-checkout install, but don't point a launch thread at it.)
+> - [ ] `opencode-sync` published to npm (pending as of 2026-12-31); `opencode plugin add @racfor/opencode-sync` verified. (Until then the repo README documents a local-checkout install, but don't point a launch thread at it.)
 > - [ ] `RacFor4k` replaced in post 11.
 > - [ ] 20–30s GIF attached to post 1 (see `assets.md`), with alt text.
 > - [ ] Repo has social preview, README quickstart and limitations.
@@ -128,7 +128,7 @@ Two more honest details:
 ```
 It's open source (MIT). Needs OpenCode V2 and Node 20+ for the CLI.
 
-Install: opencode plugin add opencode-sync
+Install: opencode plugin add @racfor/opencode-sync
 Repo, security model and limitations: https://github.com/RacFor4k/opencode-sync
 ```
 

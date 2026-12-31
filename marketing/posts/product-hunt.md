@@ -3,7 +3,7 @@
 > **Status:** Draft. Do not schedule until the pre-publish gate is green.
 >
 > **Pre-publish gate**
-> - [ ] `opencode-sync` published to npm (pending as of 2026-12-31); `opencode plugin add opencode-sync` verified on a clean machine.
+> - [ ] `opencode-sync` published to npm (pending as of 2026-12-31); `opencode plugin add @racfor/opencode-sync` verified on a clean machine.
 > - [ ] `RacFor4k` replaced; landing page live (GitHub Pages) and repo public.
 > - [ ] Logo, gallery images (1270×760), and a square thumbnail ready (see `assets.md`).
 > - [ ] Product Hunt account is a **personal** account with a verified email; you are listed as a maker.
@@ -88,7 +88,7 @@ opencode-sync is my fix for that. It's a free, open-source (MIT) OpenCode plugin
 
 What it doesn't do (on purpose): chat sessions, history, the SQLite DB, logs or snapshots; provider/MCP OAuth logins (just sign in again on the new device); project-level configs. Configs are normalized to canonical JSON, so opencode.jsonc comments don't survive sync. After unlock the vault key is cached in a local file (mode 0600) — OS keychain storage isn't implemented yet. And if you lose both the passphrase and the recovery code, the vault's secrets can't be recovered — your config and skills are still safe in git. It's built for one person with their own repo, not teams, and only GitHub.com is supported for now.
 
-Needs OpenCode V2 and Node.js 20+ for the CLI. Install: opencode plugin add opencode-sync
+Needs OpenCode V2 and Node.js 20+ for the CLI. Install: opencode plugin add @racfor/opencode-sync
 Repo + security model + limitations: https://github.com/RacFor4k/opencode-sync
 
 I'd love feedback on three things: the PR-per-device flow, the vault design, and whether the "what syncs / what doesn't" line is drawn in the right place for how you actually use OpenCode. Happy to answer anything here today.
