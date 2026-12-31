@@ -54,13 +54,15 @@ GitHub access is resolved in this order:
 The same engine is available without OpenCode:
 
 ```sh
-npx @racfor/opencode-sync setup        # create repo + vault + first PR
-npx @racfor/opencode-sync attach       # connect this device to an existing sync repo
-npx @racfor/opencode-sync status
-npx @racfor/opencode-sync sync         # pull incoming, confirm MCP, push local changes as a PR
-npx @racfor/opencode-sync merge        # merge this device's open PR
-npx @racfor/opencode-sync unlock       # unlock the vault (--recovery for the recovery code)
-npx @racfor/opencode-sync mcp disable <server>
+npm install -g @racfor/opencode-sync   # optional CLI
+
+opencode-sync setup        # create repo + vault + first PR
+opencode-sync attach       # connect this device to an existing sync repo
+opencode-sync status
+opencode-sync sync         # pull incoming, confirm MCP, push local changes as a PR
+opencode-sync merge        # merge this device's open PR
+opencode-sync unlock       # unlock the vault (--recovery for the recovery code)
+opencode-sync mcp disable <server>
 ```
 
 Run `opencode-sync help` for all commands and flags.

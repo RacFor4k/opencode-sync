@@ -202,7 +202,13 @@ None of these are footnotes to hide. They're the boundaries of what the tool is 
 
 opencode-sync is open source (MIT). It needs **OpenCode V2** (it uses the V2 plugin API), **Node.js 20+** for the CLI, `git`, and a GitHub account.
 
-The npm package is not published yet, so the current install is one `git clone` into OpenCode's global plugins folder (no build step — OpenCode loads the TypeScript sources directly):
+Install from npm:
+
+```sh
+opencode plugin add @racfor/opencode-sync
+```
+
+The package is scoped (`@racfor/opencode-sync`) because npm rejects the unscoped name `opencode-sync` as too similar to an existing package. Prefer not to use npm? Clone the repository straight into OpenCode's global plugins folder — there is no build step, OpenCode loads the TypeScript sources directly:
 
 ```sh
 git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync
@@ -214,7 +220,7 @@ On Windows PowerShell:
 git clone https://github.com/RacFor4k/opencode-sync "$env:USERPROFILE\.config\opencode\plugins\opencode-sync"
 ```
 
-Then reload OpenCode and run `/sync`. Once the npm package is live, `opencode plugin add @racfor/opencode-sync` will also work.
+Then reload OpenCode and run `/sync`.
 
 The code, the README and the security notes live here: **https://github.com/RacFor4k/opencode-sync**
 
