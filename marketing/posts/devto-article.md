@@ -33,7 +33,7 @@ published: true
 description: "A GitHub repo as storage, a PR per device, an encrypted vault for secrets and a device-local overlay — how opencode-sync is built, and the limits you should know."
 tags: opencode, ai, security, opensource
 # canonical_url: https://<your-blog-or-repo-docs-url>   # only if published elsewhere first
-# cover_image: https://raw.githubusercontent.com/RacFor4k/opencode-sync/main/marketing/assets/devto-cover.png
+# cover_image: https://raw.githubusercontent.com/RacFor4k/opencode-sync/main/marketing/site/social-card.png
 ---
 ```
 
@@ -202,11 +202,19 @@ None of these are footnotes to hide. They're the boundaries of what the tool is 
 
 opencode-sync is open source (MIT). It needs **OpenCode V2** (it uses the V2 plugin API), **Node.js 20+** for the CLI, `git`, and a GitHub account.
 
-Once the npm package is live, install is:
+The npm package is not published yet, so the current install is one `git clone` into OpenCode's global plugins folder (no build step — OpenCode loads the TypeScript sources directly):
 
 ```sh
-opencode plugin add opencode-sync
+git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync
 ```
+
+On Windows PowerShell:
+
+```powershell
+git clone https://github.com/RacFor4k/opencode-sync "$env:USERPROFILE\.config\opencode\plugins\opencode-sync"
+```
+
+Then reload OpenCode and run `/sync`. Once the npm package is live, `opencode plugin add opencode-sync` will also work.
 
 The code, the README and the security notes live here: **https://github.com/RacFor4k/opencode-sync**
 

@@ -78,14 +78,14 @@
           <div class="install" role="group" aria-label="Install command">
             <div class="install-bar">
               <span class="install-label">Install in OpenCode</span>
-              <span class="install-status"><span class="status-dot" aria-hidden="true"></span>npm publish pending</span>
+              <span class="install-status"><span class="status-dot" aria-hidden="true"></span>install via git clone ? npm release pending</span>
             </div>
             <div class="install-row">
-              <pre class="install-cmd" id="install-cmd"><span class="prompt" aria-hidden="true">$</span> opencode plugin add opencode-sync</pre>
-              <button class="copy-btn" type="button" data-copy="opencode plugin add opencode-sync" aria-describedby="copy-status">Copy</button>
+              <pre class="install-cmd" id="install-cmd"><span class="prompt" aria-hidden="true">$</span> git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync</pre>
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync" aria-describedby="copy-status">Copy</button>
             </div>
             <p class="install-note" id="copy-status" aria-live="polite">
-              The npm package <code>opencode-sync</code> is not published yet. Until then, the <a href="https://github.com/RacFor4k/opencode-sync#readme">README</a> shows how to install from a local checkout.
+              Clones the plugin into OpenCode's global plugins folder ? reload OpenCode and run <code>/sync</code>. On Windows PowerShell use <code>"$env:USERPROFILE\.config\opencode\plugins\opencode-sync"</code>. The <code>opencode-sync</code> npm package is pending; after release <code>opencode plugin add opencode-sync</code> will also work.
             </p>
           </div>
 
@@ -242,7 +242,7 @@
               <p class="step-kicker">Step 1 · Install</p>
               <h3>Add the plugin to OpenCode.</h3>
               <p>One install gives you a TUI inside OpenCode — <code>/sync</code>, <code>/sync-setup</code>, <code>/sync-status</code>, a footer indicator and confirmation dialogs — and a CLI that uses the same engine.</p>
-              <p class="step-chip"><code>opencode plugin add opencode-sync</code></p>
+              <p class="step-chip"><code>git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync</code></p>
             </div>
           </li>
 
@@ -597,8 +597,8 @@
         </div>
         <div class="cta-actions">
           <div class="cta-install">
-            <pre class="install-cmd"><span class="prompt" aria-hidden="true">$</span> opencode plugin add opencode-sync</pre>
-            <button class="copy-btn copy-btn-dark" type="button" data-copy="opencode plugin add opencode-sync">Copy</button>
+            <pre class="install-cmd"><span class="prompt" aria-hidden="true">$</span> git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync</pre>
+            <button class="copy-btn copy-btn-dark" type="button" data-copy="git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync">Copy</button>
           </div>
           <p class="cta-note">npm package publishing is pending — the <a href="https://github.com/RacFor4k/opencode-sync#readme">README</a> has the current install steps and requirements.</p>
           <div class="cta-buttons">

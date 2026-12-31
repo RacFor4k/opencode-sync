@@ -1,6 +1,6 @@
 # opencode-sync
 
-> **Status:** pre-1.0 (`0.1.0`). Source is complete and tested; npm publishing is pending.
+> **Status:** pre-1.0 (`0.1.0`). Public repo is live; npm publishing is pending (install via `git clone` below).
 
 Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, commands, `AGENTS.md`, MCP servers — across all your machines through **your own GitHub repository**, without leaking secrets.
 
@@ -16,13 +16,19 @@ Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, comm
 
 Requirements: OpenCode V2 (the plugin uses the V2 plugin API), Node.js 20+ for the CLI, `git`, and a GitHub account.
 
+Clone the plugin straight into OpenCode's global plugins directory — no npm account or build step needed:
+
 ```sh
-opencode plugin add github:RacFor4k/opencode-sync
+# macOS / Linux / Git Bash
+git clone https://github.com/RacFor4k/opencode-sync ~/.config/opencode/plugins/opencode-sync
 ```
 
-This installs the plugin straight from GitHub (no npm account needed). When the npm release is live, `opencode plugin add opencode-sync` will also work.
+```powershell
+# Windows PowerShell
+git clone https://github.com/RacFor4k/opencode-sync "$env:USERPROFILE\.config\opencode\plugins\opencode-sync"
+```
 
-> The npm package is prepared but not published yet. For a local checkout, run `npm install && npm run build` and add its absolute path to `plugins` in `~/.config/opencode/opencode.json` (or copy the directory to `~/.config/opencode/plugins/opencode-sync`), then reload OpenCode. `opencode plugin add` accepts only npm/Git package specifiers, not local paths.
+Reload OpenCode (or run `/reload`) — the plugin is discovered automatically and loads its TypeScript sources directly. The `opencode-sync` npm package is prepared but not published yet; once it is live, `opencode plugin add opencode-sync` will also work. (In OpenCode 2.6.6, installing Git dependencies through `opencode plugin add github:...` fails in the built-in package manager, so cloning into the plugins folder is the verified path today.)
 
 GitHub access is resolved in this order:
 
@@ -32,7 +38,7 @@ GitHub access is resolved in this order:
 
 ## Quick start (OpenCode TUI)
 
-1. Install the plugin. A `sync` line appears in the home footer.
+1. Install the plugin (git clone above), reload OpenCode. A `sync` line appears in the home footer.
 2. Run `/sync`.
 3. **First device:** choose **Create a new repository**, confirm the name (`opencode-config` by default) and visibility (`Private` recommended), and set a vault passphrase (min. 8 characters).
 4. Save the **recovery code** shown once — it unlocks the vault if you forget the passphrase.
