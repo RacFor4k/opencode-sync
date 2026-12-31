@@ -5,7 +5,7 @@
 [![OpenCode V2](https://img.shields.io/badge/OpenCode-V2-b8431f)](https://opencode.ai/docs/build/plugins/)
 [![GitHub stars](https://img.shields.io/github/stars/RacFor4k/opencode-sync?style=social)](https://github.com/RacFor4k/opencode-sync/stargazers)
 
-> **Status:** pre-1.0 (`0.1.0`) — published on npm as [`@racfor/opencode-sync`](https://www.npmjs.com/package/@racfor/opencode-sync).
+> **Status:** pre-1.0 (`0.1.1`) — published on npm as [`@racfor/opencode-sync`](https://www.npmjs.com/package/@racfor/opencode-sync).
 
 Sync your [OpenCode](https://opencode.ai) setup — config, skills, agents, commands, `AGENTS.md`, MCP servers — across all your machines through **your own GitHub repository**, without leaking secrets.
 
